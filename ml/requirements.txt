@@ -1,7 +1,9 @@
 # Core (needed for dataset, training, serving)
 numpy>=1.26
 pandas>=2.1
-scikit-learn>=1.4
+# Persisted joblib models require the version used during training (see each
+# model card). Cross-version loading can silently change predictions or fail.
+scikit-learn==1.9.1
 joblib>=1.3
 fastapi>=0.110
 uvicorn>=0.27
