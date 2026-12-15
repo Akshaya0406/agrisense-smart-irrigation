@@ -1,0 +1,32 @@
+{
+  "features_numeric": [
+    "soil_moisture",
+    "soil_temperature",
+    "air_temperature",
+    "humidity",
+    "rainfall_24h",
+    "forecast_rain_mm",
+    "forecast_rain_prob",
+    "tmax",
+    "tmin",
+    "et0_mm",
+    "etc_mm",
+    "kc",
+    "root_depth_mm",
+    "fc_pct",
+    "wp_pct",
+    "mad",
+    "awc_fraction",
+    "expected_rain_eff_mm",
+    "efficiency"
+  ],
+  "features_categorical": [
+    "crop",
+    "soil_type",
+    "growth_stage",
+    "irrigation_method"
+  ],
+  "target": "gross_irrigation_mm",
+  "unit": "mm of gross irrigation depth",
+  "note": "Preprocessing (median imputation + one-hot) is inside model.joblib; this file documents it."
+}

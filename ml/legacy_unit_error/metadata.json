@@ -1,0 +1,36 @@
+{
+  "dataset_name": "AgriSense Agricultural Irrigation Dataset",
+  "created_at": "2026-11-18T12:40:42.746492",
+  "total_records": 3000,
+  "train_records": 2100,
+  "val_records": 450,
+  "test_records": 450,
+  "numerical_features": [
+    "soil_moisture",
+    "soil_temperature",
+    "air_temperature",
+    "humidity",
+    "rainfall",
+    "forecast_rain_prob",
+    "forecast_rain_mm",
+    "field_area",
+    "water_level",
+    "prev_irrigation_hours_ago",
+    "historical_water_usage",
+    "moisture_deficit",
+    "vapor_pressure_deficit_kpa",
+    "rain_mitigation_factor"
+  ],
+  "categorical_features": [
+    "crop",
+    "crop_growth_stage",
+    "soil_type"
+  ],
+  "target_regression": "irrigation_volume_liters",
+  "target_classification": "irrigation_required",
+  "target_classes": {
+    "0": "No irrigation needed (Optimal moisture or upcoming rain)",
+    "1": "Moderate irrigation cycle recommended",
+    "2": "Heavy / Immediate irrigation required (Critical deficit)"
+  }
+}

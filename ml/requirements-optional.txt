@@ -1,0 +1,2 @@
+# Optional extras only. The LSTM is implemented in NumPy and needs nothing extra.
+mlflow>=2.10  # optional experiment tracking; the local JSON registry (runs/registry.json) always works without it

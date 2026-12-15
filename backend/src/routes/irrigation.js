@@ -1,0 +1,15 @@
+import express, { Router } from "express";
+import { recommend, latest, history, setFarmerStatus, evaluateSelectedTime } from "../controllers/irrigationController.js";
+import { chat, sarvamStatus, speechToText, textToSpeech, translate } from "../controllers/assistantController.js";
+const router = Router();
+router.post("/recommend", recommend);
+router.post("/schedules/:id/evaluate-time", evaluateSelectedTime);
+router.get("/latest", latest);
+router.get("/history", history);
+router.patch("/schedules/:id/status", setFarmerStatus);
+router.post("/assistant", chat);
+router.post("/assistant/translate", translate);
+router.post("/assistant/speech-to-text", express.raw({ type: "audio/*", limit: "6mb" }), speechToText);
+router.post("/assistant/text-to-speech", textToSpeech);
+router.get("/assistant/sarvam/status", sarvamStatus);
+export default router;

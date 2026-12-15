@@ -1,0 +1,60 @@
+{
+  "_about": "Single source of truth for agronomic parameters used by BOTH the Express irrigation engine and the Python ML pipeline. Values are typical FAO-56 / FAO-33 textbook values (Tables 12, 19, 22), NOT field-measured. Replace with local measurements/calibration when available.",
+  "version": "1.0.0",
+  "soils": {
+    "sand":        { "fc": 15, "wp": 6,  "label": "Sand" },
+    "sandy_loam":  { "fc": 23, "wp": 10, "label": "Sandy loam / Red sandy" },
+    "loam":        { "fc": 31, "wp": 15, "label": "Loam / Loamy" },
+    "silt_loam":   { "fc": 33, "wp": 13, "label": "Silt loam" },
+    "clay_loam":   { "fc": 34, "wp": 20, "label": "Clay loam" },
+    "clay":        { "fc": 38, "wp": 23, "label": "Clay" },
+    "black_cotton":{ "fc": 40, "wp": 26, "label": "Black cotton (vertisol)" }
+  },
+  "soilAliases": {
+    "sand": "sand", "sandy": "sand", "sandy loam": "sandy_loam", "red sandy": "sandy_loam", "red": "sandy_loam",
+    "red soil": "sandy_loam", "loam": "loam", "loamy": "loam", "silt loam": "silt_loam", "silt": "silt_loam",
+    "clay loam": "clay_loam", "clay": "clay", "black cotton": "black_cotton", "black": "black_cotton",
+    "black soil": "black_cotton", "vertisol": "black_cotton"
+  },
+  "crops": {
+    "rice":      { "kc": { "initial": 1.05, "mid": 1.20, "end": 0.90 }, "rootMaxM": 0.5, "mad": 0.20 },
+    "wheat":     { "kc": { "initial": 0.30, "mid": 1.15, "end": 0.30 }, "rootMaxM": 1.5, "mad": 0.55 },
+    "maize":     { "kc": { "initial": 0.30, "mid": 1.20, "end": 0.60 }, "rootMaxM": 1.0, "mad": 0.55 },
+    "cotton":    { "kc": { "initial": 0.35, "mid": 1.15, "end": 0.70 }, "rootMaxM": 1.1, "mad": 0.65 },
+    "tomato":    { "kc": { "initial": 0.60, "mid": 1.15, "end": 0.80 }, "rootMaxM": 0.7, "mad": 0.40 },
+    "sugarcane": { "kc": { "initial": 0.40, "mid": 1.25, "end": 0.75 }, "rootMaxM": 1.2, "mad": 0.65 },
+    "groundnut": { "kc": { "initial": 0.40, "mid": 1.15, "end": 0.60 }, "rootMaxM": 0.5, "mad": 0.50 },
+    "chilli":    { "kc": { "initial": 0.60, "mid": 1.05, "end": 0.90 }, "rootMaxM": 0.6, "mad": 0.30 },
+    "onion":     { "kc": { "initial": 0.70, "mid": 1.05, "end": 0.75 }, "rootMaxM": 0.3, "mad": 0.30 },
+    "potato":    { "kc": { "initial": 0.50, "mid": 1.15, "end": 0.75 }, "rootMaxM": 0.4, "mad": 0.35 }
+  },
+  "stages": {
+    "initial":    { "label": "Initial (just planted)",   "rootFraction": 0.30, "kc": "initial" },
+    "vegetative": { "label": "Vegetative (growing)",     "rootFraction": 0.60, "kc": "vegetative" },
+    "mid":        { "label": "Mid-season (flowering)",   "rootFraction": 1.00, "kc": "mid" },
+    "late":       { "label": "Late season (ripening)",   "rootFraction": 1.00, "kc": "end" }
+  },
+  "stageAliases": { "initial": "initial", "vegetative": "vegetative", "mid-season": "mid", "mid season": "mid", "mid": "mid", "late-season": "late", "late season": "late", "late": "late" },
+  "irrigationMethods": {
+    "drip":      { "efficiency": 0.90, "label": "Drip" },
+    "sprinkler": { "efficiency": 0.75, "label": "Sprinkler" },
+    "surface":   { "efficiency": 0.60, "label": "Surface / flood / furrow" }
+  },
+  "safety": {
+    "freshHours": 6,
+    "staleHours": 168,
+    "minGrossMm": 2,
+    "maxGrossMmPerEvent": 60,
+    "maxRuntimeHours": 12,
+    "rainEffectiveness": 0.75,
+    "minRainEventMm": 2,
+    "lowReservoirPct": 15,
+    "saturationMarginPct": 3,
+    "observedRainDeferMm": 10,
+    "emptyReservoirPct": 5,
+    "mlMinValidationR2": 0.3,
+    "mlBlend": 0.3,
+    "mlBandPct": 0.2
+  },
+  "units": { "acreM2": 4046.8564224, "hectareM2": 10000, "guntaM2": 101.17141056 }
+}

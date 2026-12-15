@@ -1,0 +1,69 @@
+{
+  "features_numeric": [
+    "soil_moisture",
+    "soil_temperature",
+    "air_temperature",
+    "humidity",
+    "rainfall_24h",
+    "forecast_rain_mm",
+    "forecast_rain_prob",
+    "tmax",
+    "tmin",
+    "et0_mm",
+    "etc_mm",
+    "kc",
+    "root_depth_mm",
+    "fc_pct",
+    "wp_pct",
+    "mad",
+    "awc_fraction",
+    "expected_rain_eff_mm",
+    "efficiency"
+  ],
+  "features_categorical": [
+    "crop",
+    "soil_type",
+    "growth_stage",
+    "irrigation_method"
+  ],
+  "feature_order": [
+    "soil_moisture",
+    "soil_temperature",
+    "air_temperature",
+    "humidity",
+    "rainfall_24h",
+    "forecast_rain_mm",
+    "forecast_rain_prob",
+    "tmax",
+    "tmin",
+    "et0_mm",
+    "etc_mm",
+    "kc",
+    "root_depth_mm",
+    "fc_pct",
+    "wp_pct",
+    "mad",
+    "awc_fraction",
+    "expected_rain_eff_mm",
+    "efficiency",
+    "crop",
+    "soil_type",
+    "growth_stage",
+    "irrigation_method"
+  ],
+  "target": "gross_irrigation_mm",
+  "unit": "mm of gross irrigation depth",
+  "note": "Median imputation + one-hot (fitted on TRAINING rows) is inside every *.joblib pipeline and also saved as preprocessor.joblib. Serving rebuilds the same columns via features.engineer() in the same order.",
+  "lstm": {
+    "seq_features": [
+      "soil_moisture",
+      "rainfall_24h",
+      "air_temperature",
+      "humidity",
+      "forecast_rain_mm",
+      "et0_mm",
+      "awc_fraction"
+    ],
+    "scaler": "lstm_artifacts.json (fitted on training windows only)"
+  }
+}

@@ -1,0 +1,36 @@
+AgriSense Smart Irrigation - quick start (Windows PowerShell). Full details: docs/RUN_AND_TEST.md
+
+Before you start
+  * Copy .env.example to .env (project root) and fill in YOUR values: DATABASE_URL, JWT_SECRET (32+ random characters),
+    OPENWEATHER_API_KEY, ML_SERVICE_TOKEN (any long random value, the SAME for backend and ML service), ADMIN_EMAILS.
+  * Never share or commit .env. This ZIP contains no secrets.
+  * Existing users, fields and readings are kept: database changes are additive and run automatically when the backend starts.
+
+1) BACKEND (window 1)            cd backend ; npm install ; npm start          -> http://localhost:4000
+   Look for "Database migrations finished." Any [FAILED] line is a real error.
+   Then check the database:      npm run verify:db      (rolls back; changes nothing)
+
+2) FRONTEND (window 2, root)     npm install ; npm run dev                      -> http://localhost:3000
+
+3) ML SERVICE (window 3)
+   cd ml
+   python -m venv .venv ; .\.venv\Scripts\Activate.ps1
+   python -m pip install -r requirements.txt
+   python train.py --force            # trains Random Forest + Gradient Boosting + LSTM (about 20-60 s), saves a NEW version
+   python -m uvicorn serving.main:app --host 127.0.0.1 --port 8000
+   Check http://localhost:8000/health   ->  "modelAvailable": true, "lstmAvailable": true
+   (A trained model version is already included, so the service works immediately; retrain whenever you like.)
+
+4) TRAINING ON YOUR OWN READINGS (optional)
+   cd backend ; npm run export:training         (writes ml/data/real_readings_export.csv, no personal data, test readings excluded)
+   cd ..\ml ; python train.py --force --include-real
+   Real readings are used for training only when there are at least 300 daily rows; otherwise they are reported but not used.
+
+5) FARMING ASSISTANT (optional local AI)    Start Ollama, pull llama3.2, set LLM_API_URL / LLM_MODEL in .env. Without it, built-in guidance is used.
+
+6) TRY IT WITHOUT HARDWARE
+   Register a field (Farm registration) -> Sensor data input -> "IoT sensor connection" -> "Dry soil" test reading ->
+   Irrigation Schedule -> read the advice -> "Confirm: I will irrigate". Confirming only saves your decision; nothing runs a pump.
+
+7) TESTS     cd backend ; npm test              cd ml ; python -m unittest discover -s tests -t .
+   The ML training dataset is SIMULATED; never describe its scores as real-farm accuracy.

@@ -1,0 +1,663 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f5f7f2;
+  color: #263b32;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.agri-page {
+  width: 100%;
+  overflow: hidden;
+}
+
+.agri-header {
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #183b2c;
+  color: white;
+  position: relative;
+  z-index: 5;
+}
+
+.agri-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: white;
+  text-decoration: none;
+}
+
+.brand-icon {
+  font-size: 34px;
+  color: #a9cf91;
+}
+
+.agri-brand strong {
+  display: block;
+  font-size: 23px;
+}
+
+.agri-brand small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #c4d6c6;
+}
+
+.agri-nav {
+  display: flex;
+  gap: 28px;
+}
+
+.agri-nav a,
+.login-link {
+  color: #edf3ec;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.agri-nav a:hover,
+.login-link:hover {
+  color: #b6d69c;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.register-button,
+.hero-primary,
+.how-button,
+.technology-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #a7c98b;
+  color: #183b2c;
+  text-decoration: none;
+  padding: 14px 23px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 13px;
+  transition: .25s;
+}
+
+.register-button:hover,
+.hero-primary:hover,
+.how-button:hover,
+.technology-button:hover {
+  background: #d0e4b8;
+  transform: translateY(-2px);
+}
+
+.agri-hero {
+  min-height: calc(100vh - 82px);
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 80px 10%;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(13, 39, 27, .88), rgba(13, 39, 27, .45), rgba(13, 39, 27, .08)),
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=2000&q=90")
+    center 55% / cover no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(15, 40, 27, .35), transparent 60%);
+}
+
+.hero-content {
+  max-width: 690px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-tag,
+.section-eyebrow {
+  color: #a9cc8e;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.12;
+  margin: 25px 0;
+  font-weight: 600;
+}
+
+.hero-content h1 span {
+  color: #b9d89c;
+}
+
+.hero-content > p {
+  max-width: 570px;
+  color: #e4eae2;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 17px;
+  margin-top: 35px;
+}
+
+.hero-secondary {
+  padding: 14px 23px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 5px;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.hero-secondary:hover {
+  background: rgba(255,255,255,.15);
+}
+
+.hero-note {
+  margin-top: 38px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #dce8d7;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #b6dc8d;
+  border-radius: 50%;
+  margin-right: 9px;
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 25px;
+  left: 10%;
+  right: 10%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #e1e9df;
+}
+
+.intro-section {
+  max-width: 850px;
+  margin: auto;
+  padding: 105px 25px;
+  text-align: center;
+}
+
+.intro-section h2,
+.section-heading h2,
+.how-content h2,
+.technology-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.2;
+  color: #234735;
+}
+
+.intro-section h2 span {
+  color: #739c63;
+}
+
+.intro-section p,
+.technology-section p {
+  color: #68786b;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.features-section {
+  padding: 85px 8%;
+  background: #eaf0e7;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 42px;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+}
+
+.section-heading > p {
+  max-width: 300px;
+  color: #68786b;
+  line-height: 1.7;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.feature-card {
+  background: white;
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(31, 61, 39, .07);
+  transition: transform .25s;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+}
+
+.feature-image {
+  height: 240px;
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.feature-number {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: #d6e7c6;
+  color: #244631;
+  padding: 9px 13px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.feature-info {
+  padding: 25px;
+}
+
+.feature-info h3 {
+  color: #234735;
+  font-size: 20px;
+}
+
+.feature-info p {
+  color: #758176;
+  font-size: 14px;
+  line-height: 1.8;
+  min-height: 75px;
+}
+
+.feature-info a {
+  color: #608b51;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.how-section {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  align-items: center;
+  gap: 50px;
+  padding: 100px 10%;
+  background: #fff;
+}
+
+.how-content h2 {
+  max-width: 580px;
+}
+
+.how-content p {
+  color: #6d7b70;
+  line-height: 1.9;
+  max-width: 550px;
+}
+
+.how-button {
+  margin-top: 20px;
+  background: #244b35;
+  color: white;
+}
+
+.how-decoration {
+  min-height: 250px;
+  border-radius: 12px;
+  background: #eaf1e5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+  text-align: center;
+  color: #315a3d;
+  gap: 20px;
+}
+
+.how-decoration span {
+  font-size: 75px;
+}
+
+.how-decoration strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  line-height: 1.5;
+}
+
+.technology-section {
+  padding: 100px 20px;
+  text-align: center;
+  background: #dfe9d9;
+}
+
+.technology-section p {
+  max-width: 650px;
+  margin: 20px auto 30px;
+}
+
+.technology-button {
+  align-self: center;
+  width: fit-content;
+  background: #244b35;
+  color: white;
+}
+
+.agri-footer {
+  padding: 55px 8% 30px;
+  background: #183b2c;
+  color: #dce8dc;
+  text-align: center;
+}
+
+.footer-brand {
+  color: white;
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.agri-footer p {
+  color: #b9cbbb;
+}
+
+.agri-footer div {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 25px 0;
+}
+
+.agri-footer div a {
+  color: #dce8dc;
+  text-decoration: none;
+}
+
+.agri-footer small {
+  color: #91a895;
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .agri-header {
+    padding: 15px 5%;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .agri-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .how-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .agri-header {
+    padding: 16px 5%;
+  }
+
+  .agri-nav {
+    justify-content: flex-start;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+
+  .agri-hero {
+    min-height: 600px;
+    padding: 70px 7%;
+  }
+
+  .hero-content h1 {
+    font-size: 43px;
+  }
+
+  .hero-content > p {
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+
+  .hero-bottom {
+    left: 7%;
+    right: 7%;
+    font-size: 8px;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features-section {
+    padding: 65px 6%;
+  }
+
+  .intro-section,
+  .how-section {
+    padding: 70px 7%;
+  }
+}
+
+/* Match the landing palette to the login page's slate, sage, and green colors. */
+.agri-page { background: #f6fbf8; color: #202d24; }
+.agri-header,
+.agri-footer { background: #2f3e46; }
+.agri-hero {
+  background:
+    linear-gradient(145deg, rgba(47, 62, 70, .96), rgba(82, 121, 111, .78)),
+    url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=2000&q=90") center 55% / cover no-repeat;
+}
+.hero-content h1 span,
+.hero-tag,
+.live-dot { color: #cad2c5; }
+.live-dot { background: #cad2c5; }
+.intro-section h2,
+.section-heading h2,
+.how-content h2,
+.technology-section h2 { color: #202d24; }
+.features-section,
+.technology-section { background: #edf4f0; }
+.how-decoration { background: #edf4f0; }
+.register-button,
+.hero-primary,
+.technology-button { background: #2f9e5b; color: #fff; }
+.register-button:hover,
+.hero-primary:hover,
+.technology-button:hover { background: #226b43; }
+.how-button { background: #2f9e5b; }
+
+/* AgriSense logo */
+.agri-brand .brand-icon {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Full-screen landing page */
+.agri-page {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* Full-screen hero - preserve existing background */
+.agri-hero {
+  width: 100%;
+  min-height: calc(100vh - 82px);
+  min-height: calc(100svh - 82px);
+  background-position: center;
+  background-size: cover;
+}
+
+/* Use available screen width for features */
+.features-section {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(28px, 4vh, 42px) 8%;
+  scroll-margin-top: 0;
+}
+
+.intro-section,
+.how-section,
+.technology-section {
+  min-height: 100svh;
+  scroll-margin-top: 0;
+}
+
+.agri-hero:target { min-height: 100svh; }
+
+.intro-section,
+.technology-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(38px, 8vh, 78px);
+}
+
+.how-section {
+  padding-block: clamp(38px, 8vh, 78px);
+}
+
+.section-heading { margin-bottom: clamp(16px, 2.6vh, 24px); }
+
+.feature-grid {
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+
+.feature-card { height: 100%; }
+.feature-image { height: clamp(128px, 20vh, 170px); }
+.feature-info { padding: 17px 19px 19px; }
+.feature-info h3 { margin: 0 0 8px; font-size: 18px; }
+.feature-info p { min-height: 0; margin: 0 0 12px; line-height: 1.5; }
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+}
+
+.footer-brand .brand-icon {
+  display: block;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+}
+
+/* Responsive desktop and mobile */
+@media (max-width: 900px) {
+  .features-section { padding-inline: 6%; }
+  .how-section { gap: 24px; }
+  .feature-image { height: clamp(96px, 14vh, 120px); }
+  .feature-info { padding: 12px 14px; }
+  .feature-info h3 { margin: 0 0 6px; font-size: 16px; }
+  .feature-info p { margin: 0 0 8px; font-size: 12px; line-height: 1.45; }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .agri-hero {
+    min-height: calc(100svh - 120px);
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .features-section { min-height: 100svh; padding: 22px 16px; }
+  .intro-section,
+  .how-section,
+  .technology-section { min-height: 100svh; padding: clamp(26px, 5vh, 42px) 7%; }
+  .section-heading { margin-bottom: 14px; }
+  .section-heading h2 { font-size: 28px; }
+  .section-heading > p { margin: 8px 0 0; font-size: 13px; }
+  .feature-card { display: grid; grid-template-columns: 92px minmax(0, 1fr); min-height: 104px; }
+  .feature-image { height: 100%; min-height: 104px; }
+  .feature-number { top: 7px; left: 7px; padding: 4px 7px; font-size: 11px; }
+  .feature-info { padding: 9px 12px; }
+  .feature-info h3 { margin: 0 0 4px; font-size: 14px; }
+  .feature-info p { margin: 0 0 5px; font-size: 11px; line-height: 1.35; }
+  .feature-info a { font-size: 11px; }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+  }
+}

@@ -1,0 +1,1 @@
+{"stage": "done", "percent": 100, "message": "Finished. Single-reading model: gradient_boosting; best on validation: lstm (v20261205-130130)", "updated_at": "2026-12-05T13:01:30.464156+00:00", "version": "v20261205-130130", "best": "gradient_boosting", "best_overall": "lstm"}

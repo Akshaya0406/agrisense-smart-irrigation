@@ -1,0 +1,260 @@
+{
+  "model_name": "agrisense-irrigation-depth",
+  "version": "v20261201-084316",
+  "algorithm": "gradient_boosting",
+  "best_overall": "lstm",
+  "trained_at": "2026-12-01T08:43:17.283649+00:00",
+  "dataset_version": "sim-seed42-c916e1134c1e",
+  "dataset_is_synthetic": true,
+  "dataset_rows": 16800,
+  "real_data": {
+    "found": false,
+    "rows_raw": 0,
+    "rows_valid": 0,
+    "rows_daily": 0,
+    "fields": 0,
+    "dropped": {},
+    "note": "No real-readings export found (run the export script after saving readings).",
+    "used_for_training": false
+  },
+  "selected_by": "lowest validation RMSE (single-reading model = best of Random Forest / Gradient Boosting; LSTM is used when recent daily history is supplied)",
+  "results": {
+    "random_forest": {
+      "status": "trained",
+      "servable": "single reading",
+      "params": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": null,
+        "max_features": 0.6,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 150,
+        "n_jobs": -1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "val": {
+        "mae_mm": 6.763,
+        "rmse_mm": 11.859,
+        "r2": 0.4557,
+        "class_accuracy": 0.6091,
+        "class_macro_f1": 0.5684,
+        "n": 2520
+      },
+      "test": {
+        "mae_mm": 7.152,
+        "rmse_mm": 12.475,
+        "r2": 0.4314,
+        "class_accuracy": 0.5833,
+        "class_macro_f1": 0.5448,
+        "n": 2520
+      }
+    },
+    "gradient_boosting": {
+      "status": "trained",
+      "servable": "single reading",
+      "params": {
+        "alpha": 0.9,
+        "ccp_alpha": 0.0,
+        "criterion": "deprecated",
+        "init": null,
+        "learning_rate": 0.06,
+        "loss": "squared_error",
+        "max_depth": 4,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 250,
+        "n_iter_no_change": null,
+        "random_state": 42,
+        "subsample": 0.9,
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "val": {
+        "mae_mm": 6.735,
+        "rmse_mm": 11.675,
+        "r2": 0.4724,
+        "class_accuracy": 0.6063,
+        "class_macro_f1": 0.5663,
+        "n": 2520
+      },
+      "test": {
+        "mae_mm": 7.188,
+        "rmse_mm": 12.606,
+        "r2": 0.4194,
+        "class_accuracy": 0.5845,
+        "class_macro_f1": 0.5401,
+        "n": 2520
+      }
+    },
+    "lstm": {
+      "status": "trained",
+      "servable": "needs recent daily history",
+      "seq_len": 14,
+      "hidden": 24,
+      "epochs_run": 12,
+      "n_sequences": {
+        "train": 11240,
+        "val": 2520,
+        "test": 2520
+      },
+      "data": {
+        "fields": 40,
+        "min_days_per_field": 420,
+        "median_days_per_field": 420,
+        "seq_len": 14,
+        "sequences_total": 16280
+      },
+      "history": [
+        {
+          "epoch": 3,
+          "train_mse": 0.04468,
+          "val_mse": 0.03496
+        },
+        {
+          "epoch": 4,
+          "train_mse": 0.04098,
+          "val_mse": 0.03707
+        },
+        {
+          "epoch": 5,
+          "train_mse": 0.0389,
+          "val_mse": 0.03278
+        },
+        {
+          "epoch": 6,
+          "train_mse": 0.03608,
+          "val_mse": 0.03294
+        },
+        {
+          "epoch": 7,
+          "train_mse": 0.03484,
+          "val_mse": 0.03112
+        },
+        {
+          "epoch": 8,
+          "train_mse": 0.03383,
+          "val_mse": 0.03504
+        },
+        {
+          "epoch": 9,
+          "train_mse": 0.03263,
+          "val_mse": 0.03238
+        },
+        {
+          "epoch": 10,
+          "train_mse": 0.03133,
+          "val_mse": 0.0313
+        },
+        {
+          "epoch": 11,
+          "train_mse": 0.03063,
+          "val_mse": 0.0334
+        },
+        {
+          "epoch": 12,
+          "train_mse": 0.02967,
+          "val_mse": 0.03493
+        }
+      ],
+      "val": {
+        "mae_mm": 6.116,
+        "rmse_mm": 10.237,
+        "r2": 0.5944,
+        "class_accuracy": 0.5817,
+        "class_macro_f1": 0.5668,
+        "n": 2520
+      },
+      "test": {
+        "mae_mm": 6.403,
+        "rmse_mm": 10.973,
+        "r2": 0.5601,
+        "class_accuracy": 0.5849,
+        "class_macro_f1": 0.5649,
+        "n": 2520
+      },
+      "note": "14-day consecutive windows per field; scaler fitted on training windows only."
+    }
+  },
+  "baseline_predict_train_mean": {
+    "val": {
+      "mae_mm": 12.203,
+      "rmse_mm": 16.093,
+      "r2": -0.0024,
+      "class_accuracy": 0.1377,
+      "class_macro_f1": 0.0807,
+      "n": 2520
+    },
+    "test": {
+      "mae_mm": 12.496,
+      "rmse_mm": 16.549,
+      "r2": -0.0006,
+      "class_accuracy": 0.1345,
+      "class_macro_f1": 0.079,
+      "n": 2520
+    }
+  },
+  "feature_order": [
+    "soil_moisture",
+    "soil_temperature",
+    "air_temperature",
+    "humidity",
+    "rainfall_24h",
+    "forecast_rain_mm",
+    "forecast_rain_prob",
+    "tmax",
+    "tmin",
+    "et0_mm",
+    "etc_mm",
+    "kc",
+    "root_depth_mm",
+    "fc_pct",
+    "wp_pct",
+    "mad",
+    "awc_fraction",
+    "expected_rain_eff_mm",
+    "efficiency",
+    "crop",
+    "soil_type",
+    "growth_stage",
+    "irrigation_method"
+  ],
+  "lstm_available": true,
+  "lstm_seq_len": 14,
+  "environment": {
+    "python": "3.12.2",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "lstm_backend": "numpy"
+  },
+  "seed": 42,
+  "quick": false,
+  "duration_seconds": 36.6,
+  "honest_limitations": [
+    "Trained and tested on SIMULATED data (clearly labelled synthetic_simulation): scores show agreement with the simulation, not real-world accuracy.",
+    "No measured irrigation outcomes exist yet, so real-world validation is still required.",
+    "The model is advisory and bounded: the water-balance safety layer in the backend makes the final decision and can never be overridden by it.",
+    "No real saved readings were available to the training run, so no real-data check was possible.",
+    "LSTM uses 14-day windows. At prediction time it needs that many consecutive recent daily records for the field; otherwise the tree model is used."
+  ],
+  "mlflow": {
+    "status": "error",
+    "note": "The filesystem tracking backend (e.g., './mlruns') is in maintenance mode and will not receive further updates. Please migrate to a database backend (e.g., 'sqlite:///mlflow.db') to access the latest MLflow features. The `mlflow migrate-filestore` tool migrates your existing data losslessly. See https://mlflow.org/docs/latest/self-hosting/migrate-from-file-store for migration guidance. If the filesystem backend is required for your workflow, set `MLFLOW_ALLOW_FILE_STORE=true` to opt out of this exception."
+  }
+}

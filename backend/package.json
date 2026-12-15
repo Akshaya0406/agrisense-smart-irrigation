@@ -1,0 +1,21 @@
+{
+  "name": "agrisense-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test test/agronomy.test.js test/api.test.js test/week34.test.js test/scheduleOptimizer.test.js test/mlClient.test.js test/waterPrediction.test.js test/sarvam.test.js test/alerts.test.js test/notifications.test.js",
+    "export:training": "node scripts/export-training-data.mjs",
+    "verify:db": "node scripts/verify-database.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1",
+    "web-push": "^4.0.0"
+  }
+}

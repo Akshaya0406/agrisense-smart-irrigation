@@ -1,0 +1,10 @@
+.git
+.next
+node_modules
+backend/node_modules
+ml/.venv
+ml/.venv-*
+ml/data/real_readings_export.csv
+.env
+.env.example
+*.log

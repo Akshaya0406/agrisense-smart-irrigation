@@ -1,0 +1,150 @@
+[
+  {
+    "version": "v20261121-022608",
+    "algorithm": "gradient_boosting",
+    "trained_at": "2026-11-21T02:26:08.781100+00:00",
+    "dataset_version": "sim-seed42-c916e1134c1e",
+    "params": {
+      "alpha": 0.9,
+      "ccp_alpha": 0.0,
+      "criterion": "deprecated",
+      "init": null,
+      "learning_rate": 0.06,
+      "loss": "squared_error",
+      "max_depth": 4,
+      "max_features": null,
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "n_estimators": 250,
+      "n_iter_no_change": null,
+      "random_state": 42,
+      "subsample": 0.9,
+      "tol": 0.0001,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "val": {
+      "mae_mm": 6.735,
+      "rmse_mm": 11.675,
+      "r2": 0.4724,
+      "class_accuracy": 0.6063,
+      "class_macro_f1": 0.5663
+    },
+    "test": {
+      "mae_mm": 7.188,
+      "rmse_mm": 12.606,
+      "r2": 0.4194,
+      "class_accuracy": 0.5845,
+      "class_macro_f1": 0.5401
+    },
+    "mlflow": "not_installed"
+  },
+  {
+    "version": "v20261124-031156",
+    "algorithm": "gradient_boosting",
+    "best_overall": "lstm",
+    "trained_at": "2026-11-24T03:11:56.551177+00:00",
+    "dataset_version": "sim-seed42-c916e1134c1e",
+    "lstm": "trained",
+    "val": {
+      "mae_mm": 6.735,
+      "rmse_mm": 11.675,
+      "r2": 0.4724,
+      "class_accuracy": 0.6063,
+      "class_macro_f1": 0.5663,
+      "n": 2520
+    },
+    "test": {
+      "mae_mm": 7.188,
+      "rmse_mm": 12.606,
+      "r2": 0.4194,
+      "class_accuracy": 0.5845,
+      "class_macro_f1": 0.5401,
+      "n": 2520
+    },
+    "mlflow": "not_installed",
+    "quick": false
+  },
+  {
+    "version": "v20261201-084316",
+    "algorithm": "gradient_boosting",
+    "best_overall": "lstm",
+    "trained_at": "2026-12-01T08:43:17.283649+00:00",
+    "dataset_version": "sim-seed42-c916e1134c1e",
+    "lstm": "trained",
+    "val": {
+      "mae_mm": 6.735,
+      "rmse_mm": 11.675,
+      "r2": 0.4724,
+      "class_accuracy": 0.6063,
+      "class_macro_f1": 0.5663,
+      "n": 2520
+    },
+    "test": {
+      "mae_mm": 7.188,
+      "rmse_mm": 12.606,
+      "r2": 0.4194,
+      "class_accuracy": 0.5845,
+      "class_macro_f1": 0.5401,
+      "n": 2520
+    },
+    "mlflow": "error",
+    "quick": false
+  },
+  {
+    "version": "v20261201-084942",
+    "algorithm": "gradient_boosting",
+    "best_overall": "lstm",
+    "trained_at": "2026-12-01T08:49:43.633095+00:00",
+    "dataset_version": "sim-seed42-c916e1134c1e",
+    "lstm": "trained",
+    "val": {
+      "mae_mm": 6.79,
+      "rmse_mm": 11.685,
+      "r2": 0.4716,
+      "class_accuracy": 0.5948,
+      "class_macro_f1": 0.5562,
+      "n": 2520
+    },
+    "test": {
+      "mae_mm": 7.261,
+      "rmse_mm": 12.604,
+      "r2": 0.4196,
+      "class_accuracy": 0.5726,
+      "class_macro_f1": 0.5307,
+      "n": 2520
+    },
+    "mlflow": "error",
+    "quick": false
+  },
+  {
+    "version": "v20261205-130130",
+    "algorithm": "gradient_boosting",
+    "best_overall": "lstm",
+    "trained_at": "2026-12-05T13:01:30.403907+00:00",
+    "dataset_version": "sim-seed42-c916e1134c1e",
+    "lstm": "trained",
+    "val": {
+      "mae_mm": 6.735,
+      "rmse_mm": 11.675,
+      "r2": 0.4724,
+      "class_accuracy": 0.6063,
+      "class_macro_f1": 0.5663,
+      "n": 2520
+    },
+    "test": {
+      "mae_mm": 7.188,
+      "rmse_mm": 12.606,
+      "r2": 0.4194,
+      "class_accuracy": 0.5845,
+      "class_macro_f1": 0.5401,
+      "n": 2520
+    },
+    "mlflow": "not_installed",
+    "quick": false
+  }
+]

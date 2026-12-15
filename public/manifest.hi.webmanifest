@@ -1,0 +1,20 @@
+{
+  "id": "/landing",
+  "lang": "hi-IN",
+  "name": "AgriSense – स्मार्ट सिंचाई",
+  "short_name": "AgriSense",
+  "description": "स्मार्ट सिंचाई और खेत की निगरानी",
+  "start_url": "/landing",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F8F4",
+  "theme_color": "#52796f",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "screenshots": [
+    { "src": "/screenshots/desktop.png", "sizes": "1891x910", "type": "image/png", "form_factor": "wide" },
+    { "src": "/screenshots/mobile.png", "sizes": "507x826", "type": "image/png" }
+  ]
+}
