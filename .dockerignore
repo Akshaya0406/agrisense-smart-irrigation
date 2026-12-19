@@ -2,6 +2,8 @@
 .next
 node_modules
 backend/node_modules
+.venv
+.venv-linux
 ml/.venv
 ml/.venv-*
 ml/data/real_readings_export.csv
