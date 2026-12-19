@@ -3,6 +3,7 @@ import express from "express";
 import { fileURLToPath } from "node:url";
 import pool from "./services/db.js";
 import { runMigrations } from "./services/migrate.js";
+import { describeMigrationError } from "./services/migrationDiagnostics.js";
 import { startPumpSimulationScheduler } from "./services/pumpSimulationScheduler.js";
 import { assertAuthConfig, requireAuth } from "./middleware/auth.js";
 import farmsRouter from "./routes/farms.js";
@@ -87,7 +88,7 @@ async function startServer() {
     await runMigrations();
     console.log("Database migrations completed successfully.");
   } catch (err) {
-    console.error("Database migrations failed. Backend will not start:", err.message);
+    console.error("Database migrations failed. Backend will not start:", describeMigrationError(err));
     process.exit(1);
     return;
   }

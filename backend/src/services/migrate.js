@@ -1,4 +1,5 @@
 import pool from "./db.js";
+import { describeMigrationError, migrationFailure } from "./migrationDiagnostics.js";
 
 /**
  * Safe, additive, idempotent migrations. Nothing is dropped or deleted.
@@ -8,20 +9,22 @@ import pool from "./db.js";
  * time column at every start, which made later steps silently roll back.
  */
 async function step(name, sql, { optional = false } = {}) {
-  const client = await pool.connect();
+  let client;
   try {
+    client = await pool.connect();
     await client.query("BEGIN");
     await client.query(sql);
     await client.query("COMMIT");
     console.log(`  [ok] ${name}`);
     return true;
   } catch (err) {
-    await client.query("ROLLBACK").catch(() => {});
-    console.error(`  [${optional ? "skipped" : "FAILED"}] ${name}: ${err.message}`);
-    if (!optional) throw err;
+    if (client) await client.query("ROLLBACK").catch(() => {});
+    const failure = migrationFailure(name, err);
+    console.error(`  [${optional && client ? "skipped" : "FAILED"}] ${describeMigrationError(failure)}`);
+    if (!optional || !client) throw failure;
     return false;
   } finally {
-    client.release();
+    client?.release();
   }
 }
 
@@ -379,7 +382,7 @@ export async function runMigrations() {
           END $$;`, { optional: true });
       }
     } else console.log("  TimescaleDB not available; using plain PostgreSQL storage.");
-  } catch (e) { console.warn("  TimescaleDB check skipped:", e.message); }
+  } catch (e) { console.warn("  TimescaleDB check skipped:", describeMigrationError(migrationFailure("TimescaleDB check", e))); }
 
   const orphan = await pool.query("SELECT COUNT(*)::int AS n FROM farms WHERE user_id IS NULL").catch(() => null);
   if (orphan?.rows[0]?.n) {
